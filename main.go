@@ -5,6 +5,7 @@ import (
 
 	"github.com/gorilla/mux"
 
+	"github.com/lucas59356/go-reqdetails/internal/errorhandler"
 	"github.com/lucas59356/go-reqdetails/v1"
 )
 
@@ -20,5 +21,6 @@ func main() {
 		})
 	println("Escutando em " + bind)
 	err := http.ListenAndServe(bind, r)
+	errorhandler.ReportError(err)
 	panic(err)
 }

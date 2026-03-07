@@ -1,0 +1,1 @@
+- 2026-03-07: [Medium] Ignored/swallowed errors found in err blocks (e.g. commented out print statements), requires centralized error handling.

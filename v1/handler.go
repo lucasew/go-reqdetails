@@ -6,6 +6,8 @@ import (
 	"net/http"
 
 	"github.com/gorilla/mux"
+
+	"github.com/lucas59356/go-reqdetails/internal/errorhandler"
 )
 
 // Handler Agrupamento de funções
@@ -42,14 +44,14 @@ func (h *Handler) Handle(w http.ResponseWriter, r *http.Request) {
 	}
 	err := r.ParseForm()
 	if err != nil {
-		println(err.Error())
+		errorhandler.ReportError(err)
 	} else {
 		data["post_form"] = r.PostForm
 	}
 
 	err = r.ParseMultipartForm(64 * 1024 * 1024)
 	if err != nil {
-		// println(err.Error())
+		errorhandler.ReportError(err)
 	} else {
 		data["multipart_form"] = r.MultipartForm.Value
 	}
@@ -57,6 +59,6 @@ func (h *Handler) Handle(w http.ResponseWriter, r *http.Request) {
 	d, err := json.MarshalIndent(data, "", "\t")
 	w.Write(d)
 	if err != nil {
-		println(err.Error())
+		errorhandler.ReportError(err)
 	}
 }
