@@ -55,7 +55,12 @@ func (h *Handler) Handle(w http.ResponseWriter, r *http.Request) {
 	}
 
 	d, err := json.MarshalIndent(data, "", "\t")
-	w.Write(d)
+	if err != nil {
+		println(err.Error())
+		return
+	}
+
+	_, err = w.Write(d)
 	if err != nil {
 		println(err.Error())
 	}
