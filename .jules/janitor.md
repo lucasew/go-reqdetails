@@ -1,0 +1,1 @@
+- 2026-03-14: Always check the error return value of w.Write to prevent unhandled write failures.
