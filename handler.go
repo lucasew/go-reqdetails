@@ -1,4 +1,4 @@
-package v1
+package main
 
 import (
 	"encoding/json"
@@ -14,6 +14,17 @@ type Handler struct{}
 // Handle Faz o trabalho sujo
 func (h *Handler) Handle(w http.ResponseWriter, r *http.Request) {
 	fmt.Printf("%s %s FROM %s\n", r.Method, r.RequestURI, r.RemoteAddr)
+
+	data := buildRequestData(r)
+
+	d, err := json.MarshalIndent(data, "", "\t")
+	w.Write(d)
+	if err != nil {
+		println(err.Error())
+	}
+}
+
+func buildRequestData(r *http.Request) map[string]interface{} {
 	user, passwd, ok := r.BasicAuth()
 
 	data := map[string]interface{}{
@@ -40,6 +51,7 @@ func (h *Handler) Handle(w http.ResponseWriter, r *http.Request) {
 		"url":               r.URL,
 		"user_agent":        r.UserAgent(),
 	}
+
 	err := r.ParseForm()
 	if err != nil {
 		println(err.Error())
@@ -47,16 +59,13 @@ func (h *Handler) Handle(w http.ResponseWriter, r *http.Request) {
 		data["post_form"] = r.PostForm
 	}
 
-	err = r.ParseMultipartForm(64 * 1024 * 1024)
+	const maxMultipartMemory = 64 * 1024 * 1024
+	err = r.ParseMultipartForm(maxMultipartMemory)
 	if err != nil {
 		// println(err.Error())
 	} else {
 		data["multipart_form"] = r.MultipartForm.Value
 	}
 
-	d, err := json.MarshalIndent(data, "", "\t")
-	w.Write(d)
-	if err != nil {
-		println(err.Error())
-	}
+	return data
 }
